@@ -31,11 +31,11 @@
     </header>
 
   <section class="free m-10">
-    <div  class="post five font-bold text-[50px]">Post a Buissness Need</div>
+    <div  class="post five font-bold text-[50px]">Post a Bussiness Need</div>
     <div class=" bg-white m-[10px] p-[10px] rounded-lg text-[20px] text-gray-300 font-bold">Share what skills you're looking for and what you can offer in exchange</div>
     <div style="background-color: #D9D9D9;" class=" m-[10px] p-[10px] rounded-lg">
         <div class="post  font-bold text-[40px] m-10">
-            Post a Buissness Need 
+            Post a Bussiness Need 
         </div>
         <div class="text-[20px] postDesc font-bold text-gray-500 m-10">
             Describe what skills you're looking for and what you can offer in exchange
@@ -53,7 +53,7 @@
                 Category
             </div>
             <div class="contentyesno  bg-white m-[10px] p-[10px] rounded-lg">
-                <input id="needCategory" style="width:100%; height:30px" class=" type="text" placeholder="e.g. Need a content for my publicity of my local bussiness or shops?">
+                <input id="needCategory" style="width:100%; height:30px"  type="text" placeholder="e.g. Need a content for my publicity of my local bussiness or shops?">
             </div>
         </div><br>
         <div class="WebContent mt-15 ml-15">
@@ -98,45 +98,81 @@
         </div>
       </section>
       
-
-
-        <script>
-            // Replace the existing click handler in freelancer.html
-document.querySelector(".PostFinally").addEventListener("click", () => {
-    // Get values from all fields
-    const needTitle = document.getElementById("needTitle").value || "Untitled Need";
-    const needCategory = document.getElementById("needCategory").value || "General";
-    const needDescription = document.getElementById("needDescription").value || "No description provided";
-    const needCreative = document.getElementById("needCreative").value;
-    const needSocial = document.getElementById("needSocial").value;
-    
-    // Create a need object
-    const newNeed = {
-        title: needTitle,
-        category: needCategory,
-        description: needDescription,
-        creative: needCreative,
-        social: needSocial,
-        date: new Date().toLocaleDateString()
-    };
-    
-    // Get existing needs from localStorage or initialize empty array
-    let myNeeds = JSON.parse(localStorage.getItem("myPostedNeeds") || "[]");
-    
-    // Add new need to array
-    myNeeds.push(newNeed);
-    
-    // Save updated array back to localStorage
-    localStorage.setItem("myPostedNeeds", JSON.stringify(myNeeds));
-    
-    // Redirect to profile page
-    window.location.href = './MyProfile.html';
-});
-          </script>
-          <script>
-        document.querySelector(".PostFinally").addEventListener("click",()=>{
-            window.location.href='./MyProfile.html';
+     
+      <script>
+         // Wait for the DOM to be fully loaded
+      document.addEventListener("DOMContentLoaded", function() {
+          // Check if we're editing an existing need
+          const urlParams = new URLSearchParams(window.location.search);
+          const isEditing = urlParams.get('edit') === 'true';
+          
+          if (isEditing) {
+              // Get the index of the need being edited
+              const editIndex = localStorage.getItem("editingNeedIndex");
+              // Get all needs from localStorage
+              const myNeeds = JSON.parse(localStorage.getItem("myPostedNeeds") || "[]");
+              // Get the specific need we're editing
+              const needToEdit = myNeeds[editIndex];
+              
+              if (needToEdit) {
+                  // Fill the form with existing data
+                  document.getElementById("needTitle").value = needToEdit.title;
+                  document.getElementById("needCategory").value = needToEdit.category;
+                  document.getElementById("needDescription").value = needToEdit.description;
+                  document.getElementById("needCreative").value = needToEdit.creative || "";
+                  document.getElementById("needSocial").value = needToEdit.social || "";
+                  
+                  // Change button text to indicate editing
+                  document.querySelector(".PostFinally span").textContent = "Update Need";
+              }
+          }
+          
+          // Set up the click handler for the submit/update button
+          document.querySelector(".PostFinally").addEventListener("click", () => {
+              // Get values from all fields
+              const needTitle = document.getElementById("needTitle").value || "Untitled Need";
+              const needCategory = document.getElementById("needCategory").value || "General";
+              const needDescription = document.getElementById("needDescription").value || "No description provided";
+              const needCreative = document.getElementById("needCreative").value;
+              const needSocial = document.getElementById("needSocial").value;
+              
+              // Create a need object
+              const newNeed = {
+                  title: needTitle,
+                  category: needCategory,
+                  description: needDescription,
+                  creative: needCreative,
+                  social: needSocial,
+                  date: new Date().toLocaleDateString()
+              };
+              
+              // Get existing needs from localStorage
+              let myNeeds = JSON.parse(localStorage.getItem("myPostedNeeds") || "[]");
+              
+              // Check if we're editing or creating
+              if (isEditing) {
+                  // Get the index of the need being edited
+                  const editIndex = localStorage.getItem("editingNeedIndex");
+                  // Replace the need at that index
+                  myNeeds[editIndex] = newNeed;
+                  // Clear the editing flag
+                  localStorage.removeItem("editingNeedIndex");
+                  // Alert success
+                  alert("Your business need has been updated successfully!");
+              } else {
+                  // Add new need to array
+                  myNeeds.push(newNeed);
+                  // Alert success
+                  alert("Your business need has been posted successfully!");
+              }
+              
+              // Save updated array back to localStorage
+              localStorage.setItem("myPostedNeeds", JSON.stringify(myNeeds));
+              
+              // Redirect to profile page
+              window.location.href = './MyProfile.html';
           });
-          </script>
+      });
+      </script> 
 </body>
 </html>
