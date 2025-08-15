@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local bussinessman</title>
+    <link href="./output.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700&display=swap">
+    <script>
+        (function(){if(!window.chatbase||window.chatbase("getState")!=="initialized"){window.chatbase=(...arguments)=>{if(!window.chatbase.q){window.chatbase.q=[]}window.chatbase.q.push(arguments)};window.chatbase=new Proxy(window.chatbase,{get(target,prop){if(prop==="q"){return target.q}return(...args)=>target(prop,...args)}})}const onLoad=function(){const script=document.createElement("script");script.src="https://www.chatbase.co/embed.min.js";script.id="2ZJqIgD9wDiHCYbQVDK6_";script.domain="www.chatbase.co";document.body.appendChild(script)};if(document.readyState==="complete"){onLoad()}else{window.addEventListener("load",onLoad)}})();
+        </script>
+</head>
+<body>
+    <header>
+        <nav class="bg-white p-5 border-b-2 border-[#453FC1]">
+            <ul class="flex justify-between items-center">
+               
+                <li style="font-family: 'M PLUS Rounded 1c', sans-serif;" class="text-[#453FC1] font-bold text-5xl ml-[15px] mt-[8px]"><a href="#">
+                    <img src="b3cd5c09-6cc5-4633-9f07-9a475c4b542d.jpg" alt="Saksham" class="w-[150px] h-[50px]">
+                </a></li>
+                <li class="mt-[10px] text-[#7C7F7D] text-[20px] font-bold hover:text-[#453FC1]"><a href="./index.html">Home</a></li>                
+                    <li class="mt-[10px] text-[#7C7F7D] text-[20px] font-bold hover:text-[#453FC1]"><a href="./discover.html">Discover</a></li>
+                    <li class="mt-[10px] text-[#7C7F7D] text-[20px] font-bold hover:text-[#453FC1]"><a href="./freelancer.html">Post a Need</a></li>
+                    <li class="mt-[10px] text-[#7C7F7D] text-[20px] font-bold hover:text-[#453FC1]"><a href="./Information.html">How it Works</a></li>
+                    <li class="mt-[10px] mr-[5px] text-[#7C7F7D] text-[20px] font-bold hover:text-[#453FC1]"><a href="./MyProfile.html">Profile</a></li>
+                    
+                    
+            </ul>
+        </nav>
+    </header>
+
+  <section class="free m-20">
+    <div  class=" five font-bold text-[40px]">Apply for Website Redesign for Local Bakery</div>
+    <div class=" bg-gray-300 m-[10px] p-[50px] rounded-lg font-bold">Please fill the below form.</div>
+    <div class="bg-[#F5FAF6] m-[10px] p-[10px] rounded-lg">
+        <div class="exp five font-bold text-[40px]">
+            Experience
+        </div>
+        <div class="yoe  bg-white m-[10px] p-[10px] rounded-lg">
+            <input type="text" placeholder="Years of Experience">
+        </div>
+        <div class="skillmatters mt-15 ml-15">
+            <div class="skillsdata five font-bold text-[40px]">
+                Skills
+            </div>
+            <div class="skillsInfo  bg-white m-[10px] p-[10px] rounded-lg">
+                <input type="text" placeholder="Skills (Comma Separated)">
+            </div>
+        </div><br>
+        <div class="biodata mt-15 ml-15">
+            <div class="bio five font-bold text-[40px]">
+                Upload your Biodata
+            </div>
+            <div class="files  bg-white m-[10px] p-[10px] rounded-lg">
+                <input class="w-[1000px] h-[20px]" type="text" placeholder="No file choosen">
+            </div>
+        </div><br>
+        <div class="samples mt-15 ml-15">
+            <div class="samplediv five font-bold text-[40px]">
+                Portfolio/Work Samples
+            </div>
+            <div class="addportfolio  bg-white m-[10px] p-[10px] rounded-lg">
+                <input style="width: 100%; height: 40px; font-size: 16px; padding: 5px;" 
+                type="text"
+                placeholder="Add portfolio/ work sample">
+            </div>
+        </div><br>
+        <div class="flex justify-center">
+
+            <button style="padding-top: 20px; padding-bottom: 20px; cursor:pointer" class="ApplyingRedesignApply flex justify-center items-center mt-4 bg-[#F1921A] w-[70%] h-[80px] rounded-lg shadow-md hover:bg-[#d97c15] transition-all duration-300">
+                <span class="text-white font-semibold text-lg">Apply</span>
+            </button>
+        </div>
+        
+        
+        
+    </div>
+  </section>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const applyButton = document.querySelector(".ApplyingRedesignApply");
+        
+        if (applyButton) {
+          applyButton.addEventListener("click", () => {
+            // Get all the input values
+            const experience = document.querySelector('.yoe input').value;
+            const skills = document.querySelector('.skillsInfo input').value;
+            const biodata = document.querySelector('.files input').value;
+            const portfolio = document.querySelector('.addportfolio input').value;
+            
+            // Create application object
+            const application = {
+              id: Date.now(), // unique ID based on timestamp
+              title: "Website Redesign for Local Bakery",
+              date: new Date().toLocaleDateString(),
+              experience: experience || "Not specified",
+              skills: skills || "Not specified",
+              biodata: biodata || "No file uploaded",
+              portfolio: portfolio || "Not provided",
+              status: "Pending"
+            };
+            
+            // Get existing applications from localStorage or initialize empty array
+            let applications = JSON.parse(localStorage.getItem('applications')) || [];
+            
+            // Add new application
+            applications.push(application);
+            
+            // Save back to localStorage
+            localStorage.setItem('applications', JSON.stringify(applications));
+            
+            // Redirect to MyApplication.html
+            window.location.href = './MyApplication.html';
+          });
+        }
+      });
+  </script>
+      <script>
+        document.addEventListener("DOMContentLoaded", () => {
+          const applyButton = document.querySelector(".ApplyingRedesignApply");
+          if (applyButton) {
+            applyButton.addEventListener("click", () => {
+              window.location.href = './MyApplication.html';
+            });
+          }
+        });
+      </script>
+</body>
+</html>

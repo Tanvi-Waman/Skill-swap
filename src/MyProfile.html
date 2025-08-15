@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile</title>
+    <link href="./output.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700&display=swap">
+    <script>
+        (function(){if(!window.chatbase||window.chatbase("getState")!=="initialized"){window.chatbase=(...arguments)=>{if(!window.chatbase.q){window.chatbase.q=[]}window.chatbase.q.push(arguments)};window.chatbase=new Proxy(window.chatbase,{get(target,prop){if(prop==="q"){return target.q}return(...args)=>target(prop,...args)}})}const onLoad=function(){const script=document.createElement("script");script.src="https://www.chatbase.co/embed.min.js";script.id="2ZJqIgD9wDiHCYbQVDK6_";script.domain="www.chatbase.co";document.body.appendChild(script)};if(document.readyState==="complete"){onLoad()}else{window.addEventListener("load",onLoad)}})();
+        </script>
+</head>
+<body>
+    <header>
+        <nav class="bg-white p-5 border-b-2 border-[#a6a1fd]">
+            <ul class="flex justify-between items-center">
+               
+                <li style="font-family: 'M PLUS Rounded 1c', sans-serif;" class="text-[#453FC1] font-bold text-5xl ml-[15px] mt-[8px]"><a href="#">
+                    <img src="b3cd5c09-6cc5-4633-9f07-9a475c4b542d.jpg" alt="Saksham" class="w-[150px] h-[50px]">
+                </a></li>                 
+                <li class="mt-[10px] text-[#7C7F7D] text-[20px] font-bold hover:text-[#453FC1]"><a href="./index.html">Home</a></li>
+                
+                    <li class="mt-[10px] text-[#7C7F7D] text-[20px] font-bold hover:text-[#453FC1]"><a href="./discover.html">Discover</a></li>
+                    <li class="mt-[10px] text-[#7C7F7D] text-[20px] font-bold hover:text-[#453FC1]"><a href="./freelancer.html">Post a Need</a></li>
+                    <li class="mt-[10px] text-[#7C7F7D] text-[20px] font-bold hover:text-[#453FC1]"><a href="./Information.html">How it Works</a></li>
+                
+                    <li class="mt-[10px]  mr-[5px]  text-[#7C7F7D] text-[20px] font-bold hover:text-[#453FC1]"><a href="./MyProfile.html">Profile</a></li>
+
+                
+            </ul>
+        </nav>
+    </header>
+    <section>
+        <div class="MyProfiles">
+            <span class="font-bold text-[40px] ml-[30px] mt-[40px]">My Profile</span>
+            <div class="font-bold text-[30px] ml-[30px] mt-[10px] text-gray-500">Bakery</div>
+            <div style="color: rgb(1, 147, 103);"><br>
+                <span style="background-color: rgb(152, 250, 152); margin:30px; padding:10px 20px" class="font-bold w-[60px] h-[30px] rounded-lg">Bussiness</span>
+            </div><br>
+            <div style="width:70%; background-color:rgb(222, 222, 222);border:2px solid rgb(143, 143, 143); margin: 20px; border-radius:10px; padding:20px" class=" h-[400px] m-[20px]">
+               <span class="text-[30px] font-bold">User Details:-</span>  <br>
+                User:- Ritesh <br>
+                Status:- Logged In
+            </div>
+            <div style="background-color: #D9D9D9;width:50%; padding:20px;border-color:rgb(76, 57, 114)" class="lORr_opt m-5 cursor-pointer flex justify-between rounded-lg items-center bg-gray-500 w-[647px] h-[23px] ">
+                <div style="width: 45%; padding:5px" class="font-bold text-[20px] flex justify-center items-center bg-white p-0.5 rounded-lg">
+                    My Needs
+                </div>
+                <div style="width: 45%;" class="app font-bold text-[20px] flex justify-center items-center p-0.5 rounded-lg">
+                    My Applications
+                </div>
+            </div>
+                <div style="width:70%;margin:20px; background-color:#F5FAF6;border:2px solid rgb(65, 65, 152); overflow-y: auto;" class="postedneeds flex flex-col h-[500px] rounded-lg">
+                    <div class="font-bold text-[40px] ml-[30px] mt-[40px]">
+                        My Posted Needs
+                    </div>
+                    <div class="postingBtn ml-[30px]">
+                        <button class="cursor-pointer mt-2 border-2 rounded-lg px-5 py-2 text-white font-bold bg-[#453FC1] hover:bg-white hover:text-[#453FC1]">
+                            Post a Need
+                        </button>
+                    </div>
+                    <div class="needDisplay mx-[30px] mt-4">
+                        <!-- Posted needs will appear here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <script>
+window.addEventListener('DOMContentLoaded', function() {
+    // Retrieve the username from localStorage
+    const username = localStorage.getItem("username") || "Guest";
+    const userStatus = localStorage.getItem("userStatus") || "Not Logged In";
+    const userType = localStorage.getItem("userType") || "N/A";
+    
+    // Find the user details div and update its content
+    const userDetailsDiv = document.querySelector('.h-\\[400px\\]');
+    if (userDetailsDiv) {
+        userDetailsDiv.innerHTML = `
+            <span class="text-[30px] font-bold">User Details:-</span><br>
+            User:- ${username}<br>
+            Status:- ${userStatus}<br>
+            Type:- ${userType}
+        `;
+    }
+    
+    // Also update the page title with the username
+    const userTitle = document.querySelector('.text-gray-500');
+    if (userTitle && username !== "Guest") {
+        userTitle.textContent = username;
+    }
+});
+    </script>
+    <script>
+        document.querySelector(".app").addEventListener("click",()=>{
+            window.location.href = "./MyApplication.html";
+        })
+        document.querySelector(".SignedIn").addEventListener("click",()=>{
+            window.location.href='./Login.html';
+        });
+    </script>
+    // Add this script to MyProfile.html right before the closing </body> tag
+<script>
+    // Function to display posted needs
+    function displayPostedNeeds() {
+        // Get needs from localStorage
+        const myNeeds = JSON.parse(localStorage.getItem("myPostedNeeds") || "[]");
+        const needDisplayDiv = document.querySelector(".needDisplay");
+        
+        // Clear any existing content
+        needDisplayDiv.innerHTML = "";
+        
+        if (myNeeds.length === 0) {
+            // Display a message if no needs have been posted
+            needDisplayDiv.innerHTML = `
+                <div class="p-5 text-center text-gray-500">
+                    <p class="text-xl">You haven't posted any needs yet.</p>
+                    <p>Click "Post a Need" to get started.</p>
+                </div>
+            `;
+            return;
+        }
+        
+        // Loop through each need and create a display card
+        myNeeds.forEach((need, index) => {
+            const needCard = document.createElement("div");
+            needCard.className = "need-card m-4 p-4 border-2 border-gray-300 rounded-lg bg-white";
+            needCard.innerHTML = `
+                <div class="flex justify-between items-start">
+                    <h3 class="text-xl font-bold">${need.title}</h3>
+                    <span class="text-sm text-gray-500">${need.date}</span>
+                </div>
+                <div class="mt-2">
+                    <span class="inline-block bg-blue-100 text-blue-800 text-sm font-medium px-2 py-1 rounded">
+                        ${need.category}
+                    </span>
+                </div>
+                <p class="mt-3">${need.description}</p>
+                <div class="mt-4 flex justify-end space-x-2">
+                    <button class="edit-need bg-gray-200 hover:bg-gray-300 text-gray-800 px-3 py-1 rounded" 
+                            data-index="${index}">Edit</button>
+                    <button class="delete-need bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded" 
+                            data-index="${index}">Delete</button>
+                </div>
+            `;
+            needDisplayDiv.appendChild(needCard);
+        });
+        
+        // Add event listeners for edit and delete buttons
+        document.querySelectorAll('.edit-need').forEach(button => {
+            button.addEventListener('click', function() {
+                const index = this.getAttribute('data-index');
+                // You can add edit functionality here or redirect to an edit page
+                alert(`Edit functionality for need #${parseInt(index)+1} will be implemented in the future.`);
+            });
+        });
+        
+        document.querySelectorAll('.delete-need').forEach(button => {
+            button.addEventListener('click', function() {
+                const index = this.getAttribute('data-index');
+                if (confirm("Are you sure you want to delete this need?")) {
+                    // Remove the need from the array
+                    let myNeeds = JSON.parse(localStorage.getItem("myPostedNeeds") || "[]");
+                    myNeeds.splice(index, 1);
+                    localStorage.setItem("myPostedNeeds", JSON.stringify(myNeeds));
+                    // Refresh the display
+                    displayPostedNeeds();
+                }
+            });
+        });
+    }
+    
+    // Run the function when page loads
+    window.addEventListener('DOMContentLoaded', function() {
+        displayPostedNeeds();
+        
+        // Also add event listener for "Post a Need" button in profile page
+        const postButton = document.querySelector('.postingBtn button');
+        if (postButton) {
+            postButton.addEventListener('click', function() {
+                window.location.href = './freelancer.html';
+            });
+        }
+    });
+</script>
+</body>
+</html>

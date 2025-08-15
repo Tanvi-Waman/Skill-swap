@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile</title>
+    <link href="./output.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700&display=swap">
+    <script>
+        (function(){if(!window.chatbase||window.chatbase("getState")!=="initialized"){window.chatbase=(...arguments)=>{if(!window.chatbase.q){window.chatbase.q=[]}window.chatbase.q.push(arguments)};window.chatbase=new Proxy(window.chatbase,{get(target,prop){if(prop==="q"){return target.q}return(...args)=>target(prop,...args)}})}const onLoad=function(){const script=document.createElement("script");script.src="https://www.chatbase.co/embed.min.js";script.id="2ZJqIgD9wDiHCYbQVDK6_";script.domain="www.chatbase.co";document.body.appendChild(script)};if(document.readyState==="complete"){onLoad()}else{window.addEventListener("load",onLoad)}})();
+    </script>
+    <style>
+        .application-card {
+          transition: all 0.3s ease;
+        }
+        .application-card:hover {
+          transform: translateY(-3px);
+          box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+        .edit-btn, .delete-btn {
+          transition: all 0.2s ease;
+        }
+        .edit-btn:hover, .delete-btn:hover {
+          transform: scale(1.05);
+        }
+      </style>
+</head>
+<body>
+    <header>
+        <nav class="bg-white p-5 border-b-2 border-[#a6a1fd]">
+            <ul class="flex justify-between items-center">
+               
+                <li style="font-family: 'M PLUS Rounded 1c', sans-serif;" class="text-[#453FC1] font-bold text-5xl ml-[15px] mt-[8px]"><a href="#">
+                    <img src="b3cd5c09-6cc5-4633-9f07-9a475c4b542d.jpg" alt="Saksham" class="w-[150px] h-[50px]">
+                </a></li>                 
+                <li class="mt-[10px] text-[#7C7F7D] text-[20px] font-bold hover:text-[#453FC1]"><a href="./index.html">Home</a></li>
+                    <li class="mt-[10px] text-[#7C7F7D] text-[20px] font-bold hover:text-[#453FC1]"><a href="./discover.html">Discover</a></li>
+                    <li class="mt-[10px] text-[#7C7F7D] text-[20px] font-bold hover:text-[#453FC1]"><a href="./freelancer.html">Post a Need</a></li>
+                    <li class="mt-[10px] text-[#7C7F7D] text-[20px] font-bold hover:text-[#453FC1]"><a href="./Information.html">How it Works</a></li>
+                
+                    <li class="mt-[10px]  mr-[5px]  text-[#7C7F7D] text-[20px] font-bold hover:text-[#453FC1]"><a href="./MyProfile.html">Profile</a></li>
+
+                
+            </ul>
+        </nav>
+    </header>
+    <section>
+        <div class="MyProfiles">
+            <span class="font-bold text-[40px] ml-[30px] mt-[40px]">My Profile</span>
+            <div class="font-bold text-[30px] ml-[30px] mt-[10px] text-gray-500">Bakery</div>
+            <div style="color: rgb(1, 147, 103);"><br>
+                <span style="background-color: rgb(152, 250, 152); margin:30px; padding:10px 20px" class="font-bold w-[60px] h-[30px] rounded-lg">Bussiness</span>
+            </div>
+            <div style="width:70%; background-color:rgb(222, 222, 222);border:2px solid rgb(143, 143, 143); margin: 20px; border-radius:10px; padding:20px" class=" h-[400px] m-[20px]">
+                <span class="text-[30px] font-bold">User Details:-</span>  <br>
+                 User:- Ritesh <br>
+                 Status:- Logged In
+             </div>
+            <div style="background-color: #D9D9D9;width:50%; padding:20px" class="lORr_opt m-5 cursor-pointer flex justify-between rounded-lg items-center bg-gray-500 w-[647px] h-[23px] ">
+                <div style="width: 45%;" class="need font-bold text-[20px] flex justify-center items-center p-0.5 rounded-lg">
+                    My Needs
+                </div>
+                <div style="width: 45%; padding:5px" class="font-bold text-[20px] flex justify-center items-center bg-white p-0.5 rounded-lg">
+                    My Applications
+                </div>
+            </div>
+            <div style="width:70%;margin:20px; background-color:#F5FAF6;border:2px solid rgb(65, 65, 152)" class="postedneeds flex flex-col h-auto min-h-[500px] rounded-lg">
+                <!-- Header section with title and button -->
+                <div style="width: 95%;" class="flex justify-between rounded-lg mb-4">
+                    <div class="font-bold text-[40px] ml-[30px] mt-[40px]">
+                        My Application Logs
+                    </div>
+                    <div class="postingBtn">
+                        <button class="cursor-pointer mt-5 border-2 rounded-lg px-5 py-2 relative bottom-[10px] left-[10px] text-white font-bold bg-[#453FC1] hover:bg-white hover:text-[#453FC1]">
+                            Post a Application
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Application cards container -->
+                <div class="needDisplay p-4 flex flex-col space-y-4 overflow-y-auto">
+                    <!-- Application cards will be dynamically inserted here -->
+                </div>
+            </div>
+        </div>
+    </section>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // Event listener for the "My Needs" tab
+            document.querySelector(".need").addEventListener("click", () => {
+              window.location.href = "./MyProfile.html";
+            });
+            
+            // Check if SignedIn element exists before adding event listener
+            const signedInElement = document.querySelector(".SignedIn");
+            if (signedInElement) {
+              signedInElement.addEventListener("click", () => {
+                window.location.href = './Login.html';
+              });
+            }
+            
+            // Display applications in the needDisplay div
+            displayApplications();
+            
+            // Add event listener for the "Post a Application" button
+            const postApplicationBtn = document.querySelector(".postingBtn button");
+            if (postApplicationBtn) {
+              postApplicationBtn.addEventListener("click", () => {
+                window.location.href = './applyRedesign.html';
+              });
+            }
+          });
+          
+          function displayApplications() {
+            const needDisplayDiv = document.querySelector(".needDisplay");
+            if (!needDisplayDiv) return;
+            
+            // Get applications from localStorage
+            const applications = JSON.parse(localStorage.getItem('applications')) || [];
+            
+            // Clear existing content
+            needDisplayDiv.innerHTML = '';
+            
+            if (applications.length === 0) {
+              needDisplayDiv.innerHTML = `
+                <div class="flex justify-center items-center h-[300px]">
+                  <p class="text-gray-500 text-xl">No applications found. Click "Post a Application" to create one.</p>
+                </div>
+              `;
+              return;
+            }
+            
+            // Loop through applications and create cards
+            applications.forEach(app => {
+              const card = document.createElement('div');
+              card.className = 'application-card bg-white m-4 p-4 rounded-lg shadow-md border-2 border-[#453FC1]';
+              card.innerHTML = `
+                <div class="flex justify-between items-start mb-3">
+                  <h3 class="font-bold text-xl text-[#453FC1]">${app.title}</h3>
+                  <span class="bg-yellow-200 text-yellow-800 font-semibold px-2 py-1 rounded-lg text-sm">${app.status}</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2 mb-3">
+                  <div class="text-gray-700"><span class="font-semibold">Date:</span> ${app.date}</div>
+                  <div class="text-gray-700"><span class="font-semibold">Experience:</span> ${app.experience}</div>
+                  <div class="text-gray-700"><span class="font-semibold">Skills:</span> ${app.skills}</div>
+                  <div class="text-gray-700"><span class="font-semibold">Biodata:</span> ${app.biodata}</div>
+                </div>
+                <div class="text-gray-700 mb-3"><span class="font-semibold">Portfolio:</span> ${app.portfolio}</div>
+                <div class="flex justify-end gap-2">
+                  <button class="edit-btn bg-blue-500 text-white px-3 py-1 rounded hover:bg-blue-600" data-id="${app.id}">Edit</button>
+                  <button class="delete-btn bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600" data-id="${app.id}">Delete</button>
+                </div>
+              `;
+              needDisplayDiv.appendChild(card);
+              
+              // Add event listeners for edit and delete buttons
+              card.querySelector('.edit-btn').addEventListener('click', (e) => {
+                const appId = e.target.getAttribute('data-id');
+                // You could redirect to edit page with ID or handle editing here
+                alert('Edit functionality would go here for application ID: ' + appId);
+              });
+              
+              card.querySelector('.delete-btn').addEventListener('click', (e) => {
+                const appId = e.target.getAttribute('data-id');
+                deleteApplication(appId);
+              });
+            });
+          }
+          
+          function deleteApplication(id) {
+            // Get applications from localStorage
+            let applications = JSON.parse(localStorage.getItem('applications')) || [];
+            
+            // Filter out the application with the matching id
+            applications = applications.filter(app => app.id.toString() !== id.toString());
+            
+            // Save back to localStorage
+            localStorage.setItem('applications', JSON.stringify(applications));
+            
+            // Refresh the display
+            displayApplications();
+          }
+    </script>
+    <script>
+        document.querySelector(".need").addEventListener("click",()=>{
+            window.location.href = "./MyProfile.html";
+        })
+        document.querySelector(".SignedIn").addEventListener("click",()=>{
+            window.location.href='./Login.html';
+        });
+    </script>
+</body>
+</html>
